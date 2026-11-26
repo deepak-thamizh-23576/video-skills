@@ -1,6 +1,7 @@
 # Working rules: how a film is reviewed and finished
 
-These rules come from every review round of the long-form films (Data Streams overview, AppSail agents overview).
+These rules come from every review round of the long-form films (Data Streams overview, AppSail agents overview,
+Going live on Catalyst).
 The user starts with a short prompt, Claude shows a version, the user asks for more depth or a change, and the film
 converges through many small rounds. Follow these rules in every round. They override defaults; the user's explicit
 words in the current session override them.
@@ -24,6 +25,8 @@ words in the current session override them.
   crowded" doesn't fix it; a different single-object concept does.
 - **Short answers, one point at a time.** Lead with the result, then the few facts that matter. Tables for
   comparisons. No recaps of what didn't change.
+- **Script text first.** "Show me" a wording change means text options in chat (2–3, with a pick). Voice, timing and
+  previews only after the user picks a line.
 
 ## 2. Studio and renders
 - **One Studio tab.** Never open a new browser tab per preview (`open http://localhost:…/Comp`); name the composition
@@ -38,6 +41,8 @@ words in the current session override them.
   path, then verify the file (resolution, audio stream, length, a contact sheet of frames every 3s across the whole
   film, a full transcript against the script). Only when it all passes, move the old file to the Trash and put the new
   one in its place. Report what was checked.
+- **Keep disk free before a render.** Chrome fails on large frames below ~5 GB free. Remove temporary bundles in a
+  `finally`, and render stills one frame at a time with a bounded `offthreadVideoCacheSizeInBytes`.
 
 ## 3. Product truth (before any claim reaches the script or the screen)
 - **Valid and safe claims only.** Every architecture or capability claim must be something the product team states
@@ -52,6 +57,14 @@ words in the current session override them.
 - **The thumbnail and screen promise only what the video shows.** No third-party logos or use cases (e.g. "vibe-coded
   apps") the video doesn't cover; no public mention of a sister product's current gap. Suggest a separate video instead.
 - **Model-neutral.** Never promote one AI model or vendor; demos run an open-source model set by env vars.
+- **The docs can be out of date: check the console.** On Going live, the docs said a card is needed before the first
+  deployment (it wasn't), that deployment copies "data" (only schema and configuration arrive; rows don't), and that
+  Development is "at no cost" (the Billing FAQ says usage in both environments is billed). When pages disagree, trust
+  the newest page plus the live console plus the product team, and give the user each doc bug as page link · line ·
+  exact quote · what the console did.
+- **An example must be true end to end.** "Map a domain in Production, deploy it back to Development" failed because
+  domain mapping exists only in Production. Check that the example works in the direction the line claims, or drop it
+  and keep the general statement.
 
 ## 4. Narration and script
 - **Story first, plain words.** Open on a real moment or a plain definition, not a slogan; no generic AI claims.
@@ -63,6 +76,13 @@ words in the current session override them.
   the word timings, never by eye. A line that describes a possibility ("can scale down to zero") may show the real
   state first and then the possibility (1 live instance → back to 0).
 - **No captions, ever.**
+- **The voice describes the screen it plays over.** A console walkthrough follows the console's real order: never jump
+  back to an earlier screen (the Create Deployment form after "Deployment Successful") to fit a line. If a screen needs
+  words (View Details), add a line for it; a new idea ("deployments work both ways") starts on its own screen, cued on
+  the line's first word.
+- **Few elements, one hero.** Viewers don't pause. Show one thing per beat in a size that reads at once; only the hero
+  gets the gradient, everything else stays neutral (e.g. a billing meter: gradient dollar figure, grey usage bars, one
+  amber bar for the newest arrival).
 
 ## 5. Voice
 - **The user's recorded voice is the source.** Re-recorded lines are spliced into the existing take at real silences
@@ -71,6 +91,12 @@ words in the current session override them.
 - **Verify every voice edit by transcript** (faster-whisper `small`) against the script. Transcribers drop or misspell
   words ("AppSale", a skipped "So the"); check a suspected gap in the audio itself before reporting it.
 - **Deliver a voice-only file on request** from the final render (`-vn`), at the film's length, so timings match.
+- **Inserting a Kokoro line** (`timeline.json`): add it at its `at`, run `./film vo`, then shift every later line's
+  `at` **and** its `words[].t0/t1` and every later cut by the new length plus the pause, and renumber every
+  `word(line, …)` reference above the insert in **all** compositions that share the timeline. Then `./film sound --force
+  && ./film mix --force`, copy the mix into `public/` and bump the audio `?v=` so Studio reloads it.
+- **`word()` matches case-insensitively and takes the first hit:** "And" also finds "and". Pass the occurrence index for
+  repeated words.
 
 ## 6. Design
 - **Measure alignment, don't eyeball it.** "Is this centred?" is answered in pixels: equal gaps, centred groups,
@@ -86,6 +112,8 @@ words in the current session override them.
   files the user supplies when they do. White marks only when the design is deliberately monochrome.
 - **Realistic, readable numbers.** Use plausible values from the docs, and show a number or a bar, not both, when
   space is tight.
+- **No red boxes or rings, no glowing hairline across content.** Guide the eye with the camera (push in) and the real
+  cursor. A box never shows the grid through it: dim with brightness, remove by folding.
 
 ## 7. Screen recordings
 - **Replace personal data, don't blur it.** Paint a dummy value ("developer@example.com") over each email, in the
@@ -96,6 +124,13 @@ words in the current session override them.
 - **Patch a recording with a real screenshot** when the recorded state is wrong for the story (0 live instances where
   the voice talks about activity): take the panel from a real console screenshot at the same pixel scale, match its
   whites to the recording, and grow the spotlight with it.
+- **Walkthrough camera:** every screen first appears whole, the camera pushes in only on what the voice names, holds
+  to the click, and the next state pulls back out. Show only the page (crop the browser bar).
+- **Retime the recording, don't re-record.** Cut each take into pieces so its own clicks land on their words; cut
+  waits and blank loading frames.
+- **Record past the end state** (after "Successful", keep going: details, back to the list). If a take stops short of
+  a click, hold its last frame with the cursor painted out (patched from another frame of the same take) and draw the
+  same arrow cursor gliding to the button and clicking.
 
 ## 8. Music
 - **Original only** (the kit synth), unless the user supplies a track. A pad-only bed reads as "humming that fills
@@ -121,3 +156,5 @@ bottom-right corner, test at 320 px and 168 px wide and in greyscale, the produc
 | Renders | only when asked; verified before replacing the old file |
 | Studio tabs per port | 1 |
 | Claims | docs- or team-stated and tested; nothing the video doesn't show |
+| Console walkthrough order | the console's real order; never back to an earlier screen |
+| Gradient per frame | the hero only |
