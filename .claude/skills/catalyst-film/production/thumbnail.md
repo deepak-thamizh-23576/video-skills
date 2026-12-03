@@ -38,4 +38,15 @@ Before drawing anything, settle these in chat with the user and wait for approva
   npx remotion still Thumbnail ../<slug>-thumbnail.png --image-format=png        # 1280×720, if the user wants it too
   ```
 - **Variants are previews.** Show 2–4 options as separate, clearly named Stills (`Thumbnail-F-Deck`), each a different idea. Edit only the one the user names; delete only the ones they name. Keep only the chosen one once approved.
+- **From the Going live rounds (2026-11-27, ~25 messages; start from these, not from scratch):**
+  - Start from the earlier thumbnails (Data Streams, AppSail, Going live) and present 2–3 variants.
+  - **Catalyst colours only, no red**; words in one line keep one colour.
+  - Slate (2026-12-02): no use case or demo webpage in the thumbnail; the product mark goes plain white when its own
+    colours compete with the gradient name.
+  - Icons exactly as the console shows them (Development = cube, Production = globe with only its middle line).
+  - Order as the story ranks it (Going live: Production on top, Development below).
+  - People icons in the background stay dimmed; nothing congested ("may be removing any line can make it look good?").
+  - **Honest tag:** "TUTORIAL" for a how-to, "FEATURE OVERVIEW" only for an overview.
+  - Corner radii and type match the film; check centring and spacing before showing.
+  - Export the picked ones at 2× to `~/Downloads/01-Junks` on request.
 - **Fine-tuning:** for drag-and-drop nudging in the Studio, make a copy with `Interactive.Div` pieces (see `LEARNINGS.md` §Editing in the Studio), then copy the final values back.

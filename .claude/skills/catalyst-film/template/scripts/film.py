@@ -1,6 +1,7 @@
 """One command per pipeline stage, with caching so nothing slow re-runs unless its inputs changed.
 
-  ./film check      word budget + slot overflow (fast gate; run after every script edit)
+  ./film check      word budget + slot overflow + font licence gate (fast; run after every script edit)
+  ./film fonts      font licence gate only (WORKING-RULES §6b): every font stack must start with a licensed, loaded font
   ./film vo         Kokoro VO → dur + word timestamps            (skipped if VO text/voice/speed unchanged)
   ./film words      print every VO word with its film-clock time (for cues.json / scene constants)
   ./film sound      score + SFX (make_sound.py + synth.py)                 (skipped if script/timeline/cues unchanged)
@@ -106,9 +107,16 @@ def frame_args():
     return frames
 
 
+def fonts_gate():  # WORKING-RULES §6b: never compromised — a system/unlicensed font in code or in a captured page stops the run
+    sh(sys.executable, str(PROJECT / ".claude/skills/catalyst-film/bin/font-check.py"), str(OUTPUTS))
+
+
 def stage(name):
-    if name == "check":
+    if name == "fonts":
+        fonts_gate()
+    elif name == "check":
         sh(sys.executable, "scripts/timeline_tools.py", "check", TL)
+        fonts_gate()
     elif name == "vo":
         n = len(tl()["vo"])
         cached("vo", vo_key(), lambda: sh("audio-src/kokoro_vo.py", TL, py=True), [VO_DIR / f"t{i}.wav" for i in range(1, n + 1)])
@@ -168,6 +176,7 @@ def stage(name):
         if len(groups) > 1:
             print("  (no system ffmpeg: one image per crop — brew install ffmpeg to get them tiled into one)")
     elif name == "render":
+        fonts_gate()   # never render a frame in an unlicensed font
         cached("render", digest(visual_key(), mix_key(), ROOT / "scripts/render.mjs"), lambda: sh("node", "scripts/render.mjs"), [OUTPUTS / f"{slug()}.mp4"])
     elif name == "verify":
         lock = ROOT / "film.lock.json"

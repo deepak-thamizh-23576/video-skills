@@ -49,7 +49,7 @@ export const Film: React.FC<{ audio?: string }> = ({ audio = "" }) => {
 
 ## `src/theme.ts`
 `C` = {black, surface #0D0D0D, window #121212, chip #181818, cardFloat, borderSubtle #252525, border #303030, iconMuted #747474, muted #A3A3A3, white, cta #E42527, success #4ADE80, successBg} ·
-`ACCENT` (90° gradient #7DF4FF → #FFFD99 → #FF4646) · `FONT` (Zoho Puvi 400/500/600, auto-loaded) · `gradientText` (CSS) ·
+`ACCENT` (90° gradient #7DF4FF → #FFFD99 → #FF4646) · `FONT` (Zoho Puvi 400/500/600, auto-loaded) · `MONO` (JetBrains Mono, SIL OFL, auto-loaded; the only monospace allowed) · `gradientText` (CSS) ·
 `heading(px) → CSS` (500, lh 1.125, −0.02em, white) · `eyebrow` (CSS).
 
 ## `src/motion.ts` (frames)
@@ -97,7 +97,7 @@ Draws on, rests from `at + 2.0`; leave **≥ 3.0s from `at` to the last cut**. C
 ## Project contract (don't open Root/index to check)
 - `Root.tsx` registers `Film` (export from `src/Film.tsx`, props `{ audio?: string }`) with id, fps, size and duration from `timeline.json` (duration = last cut).
 - `timeline.json`: `cuts` (s, last = film length) · `scenes[{name}]` (one per cut gap) · **one voice** (`voice`, `speed`) for every `vo[]` line — dialogue needs a second voice in `kokoro_vo.py` (not supported yet; pick another mode).
-- Logos and brand files: `public/brand/` (`logo-catalyst-dark.svg`, both lockup JSONs). Fonts load from `theme.ts`.
+- Logos and brand files: `public/brand/` (`logo-catalyst-dark.svg`, both lockup JSONs). Fonts load from `theme.ts`. Never add a system font (SF, Menlo, Helvetica, Arial, Georgia…) to any stack: `./film fonts` (WORKING-RULES §6b).
 
 ## Scripts
 `./film check | vo | words | sound | mix | layout [frames…] | stills [frames…] | keystills <frames…> | look … | render | verify | log | doctor | all` (cached on inputs).
