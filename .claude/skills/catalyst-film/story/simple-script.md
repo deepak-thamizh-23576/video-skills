@@ -37,8 +37,10 @@ the last row is ≥ 6s on films of 30s and longer (≥ 4s on shorter ones).
   the 2-second relevance test. Name the view in brackets: `[flat]` (UI, code, type, numbers — the usual), `[iso]` only where
   depth carries the idea, `[plan]` for timelines. Iso in ≤ half the rows.
 - Mention the on-screen text only when it matters (product name, tagline). No captions, ever.
-- Everything else (layouts, primitives, transitions, cues) is decided while building, with the normal rules.
+- End each row with the move into the next row: `→ MV-01 phone becomes the dashboard tile` (`story-motion-rules/MOVES.md`:
+  move gate, ≥ 2 moves new vs the last 2 films in `moves/USED.md`). The user approves the chain with the table.
+- Everything else (layouts, primitives, cues) is decided while building, with the normal rules.
 
 ## After approval
 Brief: §1 source · §3 paste the table · §2 and §4 read "simple mode: see table". Then the "Script given" path,
-start to `.mp4`, without stopping. Log both ledgers with `./film log`.
+start to `.mp4`, without stopping. Log both ledgers with `./film log`, and add the film's row to `story-motion-rules/moves/USED.md`.

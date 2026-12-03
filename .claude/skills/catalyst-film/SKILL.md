@@ -17,8 +17,15 @@ Of the ledgers, read **only the status tables** (`catalyst-motion/ledger.md`, `s
 Code: read **only** `template/KIT.md` — never open the kit sources (`kit.tsx`, `iso.tsx`, `theme.ts`, `motion.ts`, `cues.ts`, `timeline.ts`, `Stage.tsx`, `synth.py`, the template `make_sound.py`) or another film's code; KIT.md has every signature plus Film and score skeletons. Missing detail → `grep -n` the one export line.
 
 **Authority:** LottieFiles `motion-design` (timing, easing) → `catalyst-motion` (look, motion, layouts, relevance, freshness) → this skill (story, script, production).
+**Story & motion rules (`story-motion-rules`, strict, every film and cut):** story order, examples tied to the narration,
+effect vocabulary, screen fill and pacing limits, and the **moves library** (`MOVES.md`: named connecting moves, one
+chain per film, ≥ 2 new moves vs the last 2 films). Plan gate before building, review gate (`bin/measure.py`) after render.
+**Direction comes first:** read `visual-direction` (`.claude/skills/visual-direction/SKILL.md`) before the first
+preview and again before each review round. It is the generic "how to direct the viewer" layer (one focus, camera,
+flow, voice sync, restraint, self-check before showing) and overrides habits of speed and quantity.
 
 ## Standing rules (user)
+- **Read `PREFLIGHT.md` before the first preview of every film** and keep `outputs/<film>/wishes.md` up to date each round (it survives context compaction).
 - **Simple mode is the default** (`story/simple-script.md`, printed by `start.sh`): one Time · Voiceover · Motion table
   (rows scale with length), shown for **one** approval, then the "Script given" run below. No story, no storyboard, no
   key-stills pause. **Advanced mode** = the full stage table below (stages 1–8b with both approvals), **only when the user
@@ -30,7 +37,12 @@ Code: read **only** `template/KIT.md` — never open the kit sources (`kit.tsx`,
 - **One deliverable,** `outputs/<film>/<slug>.mp4`, with the full mix. **No captions, ever.** No variants unless asked.
 - **Advanced mode only:** script + storyboard approved, then 7–8 key stills approved, before any sound, mix or final render.
 - **Script given → skip to building.** A pasted VO script and/or timed shot list (not a loose idea) skips stages 1, 3, 7 and 8b: no research, no story, no approvals. VO given → verbatim; no VO lines → write VO to the given timings (freshness gate, `./film check`), no approval. Stage 6 = transcribe: moments → brief §4 + `cues.json`, timestamps = cuts, on-screen text exact; fill only what's left open. Their script beats conflicting house rules (note in brief §6). Still run 0, 2, 5, 8 (`./film layout` ✓ + self-review), 9–11, then deliver the `.mp4` path.
+- **Licensed fonts only, never compromised (`WORKING-RULES.md` §6b):** Zoho Puvi, a loaded Inter, JetBrains Mono; never an
+  Apple/Microsoft system font, in code or inside any screenshot, captured page or thumbnail. `./film fonts` must be ✓
+  before any preview, capture round or render (it runs inside `check` and `render` and stops the run on ✗).
 - **User briefs win** (their words, timestamps, mode). Vary everything else the rules allow.
+- **Self-check before showing (`visual-direction` §9):** scrub every changed moment through its transitions and
+  pass the checklist before telling the user it's ready. Never make the user find finish bugs.
 - **The review loop (`WORKING-RULES.md`, read it before the first change round):** every visible change is a preview
   composition first, merged and deleted after approval · 2–4 named options with a pick · touch only what the user
   named, delete only what they named · one Studio tab, previews start at frame 0 · claims stated by the product team

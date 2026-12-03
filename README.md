@@ -1,6 +1,6 @@
-# Catalyst Motion Skills
+# Video Skills
 
-Catalyst (Zoho) motion films, made with a three-skill suite and one pipeline.
+Catalyst (Zoho) product videos, made with a skill suite and one pipeline.
 
 **Start here → [.claude/skills/catalyst-film/PIPELINE.md](.claude/skills/catalyst-film/PIPELINE.md)**
 

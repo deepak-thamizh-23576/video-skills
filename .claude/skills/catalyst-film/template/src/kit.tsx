@@ -8,7 +8,7 @@ import { ACCENT, C, FONT, heading } from "./theme";
  * They are never a scene's hero: hero objects and new primitives are drawn fresh per film in src/art.tsx
  * (freshness gate). API summary: template/KIT.md. */
 
-export const MONO = "'SF Mono', Menlo, monospace";
+export const MONO = "JetBrainsMono, monospace";   // licensed font only (WORKING-RULES §6b); bundled in public/fonts
 
 // ── film-clock timing (seconds) ─────────────────────────────────────────────────────────────────────────
 /** 0→1 progress from `at` over `dur` seconds (clamped). Spatial motion is never linear. */

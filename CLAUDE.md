@@ -1,4 +1,4 @@
-# Catalyst Motion Skills — instructions for Claude
+# Video Skills — instructions for Claude
 
 This repo makes Catalyst (Zoho) motion films. The goal is that **anyone who uses it makes new films in the same style**:
 the same aesthetics, motion, voice and sound quality. The goal is **not** to reproduce the existing videos byte for byte.
@@ -8,7 +8,10 @@ The skills carry the style; the pinned toolchain keeps rendering, voice and mix 
 Every new video generation starts in a **fresh chat session**. If the user asks for a film here and this session already
 holds other work (an earlier film, setup, docs, reports), don't start: say a new chat roughly halves the tokens (4.5M vs
 8.8M for the same film), ask them to open a new chat in this folder, and give them a ready-to-paste prompt containing
-their request. Continue here only if they insist. After delivering a film, remind them to start the next one in a new chat.
+their request. Continue here only if they insist. After delivering a film, remind them to start the next one in a new chat. Once a film has started, keep it in its chat
+until it is finished (never send the user away mid-film), and record each round's decisions in `outputs/<film>/wishes.md`.
+**Before the first preview of any film, read `.claude/skills/catalyst-film/PREFLIGHT.md`** (the user's standing wishes and
+the checks that remove most review rounds).
 
 ## Two modes (user rule) — simple is the default
 - **Simple mode (default, always):** Claude writes the script as one **Time · Voiceover · Motion graphics** table
@@ -59,6 +62,15 @@ A pasted VO script, a timed shot list / storyboard, or both, counts as "given". 
 - The fresh-session rule still applies. Deliver the `.mp4` path at the end without stopping in between.
 
 ## Rules that always apply
+- **Direct the viewer (`.claude/skills/visual-direction/SKILL.md`).** Load it before the first preview of any film,
+  walkthrough, thumbnail or banner, and re-read it each review round: think before building, one focus per beat,
+  establish → push in → zoom out → click, no sudden appears or state changes without a click, visuals on their words,
+  fewer elements, consistent values, deep options, and its self-check before anything is shown. Don't rush.
+- **Story & motion rules (`.claude/skills/story-motion-rules/`).** Strict, for every video of any length: hook first, one
+  scenario, escalating chapters with claim → proof, a payoff that reuses the setup, an ending that rhymes, the effect
+  vocabulary, crop-don't-shrink screen fill and the pacing limits, and the moves library (`MOVES.md`: every scene change
+  is a named connecting move; `REFERENCE-TO-MOTION.md` takes moves, never the look, from videos the user likes). Plan gate before building; review gate with
+  `bin/measure.py` after any render.
 - **Follow the review loop (`catalyst-film/WORKING-RULES.md`).** Every visible change is a preview composition first;
   options are 2–4, named, side by side, with a pick; change only what the user named and delete only what they named;
   one Studio tab; claims must be stated by the product team or the docs and tested; renders only when asked and
@@ -90,6 +102,12 @@ A pasted VO script, a timed shot list / storyboard, or both, counts as "given". 
   between parts, scale). Code, UI, type, numbers and single objects go flat front-on; schedules and timelines go plan view.
   Iso in at most half the scenes, at least 2 non-iso scenes per film; name each scene's view in the storyboard.
 - **No captions.** Ever.
+- **Licensed fonts only — never compromised.** Every piece of text in a film, including text inside screenshots, captured
+  pages, demo sites, terminals and thumbnails, uses Zoho Puvi, a *loaded* Inter, or JetBrains Mono (bundled with its
+  OFL licence). Never an Apple or Microsoft system font (SF Pro/SF Mono, `-apple-system`, `system-ui`, Menlo, Helvetica,
+  Arial, Georgia, …), and never a font name that isn't actually loaded (it falls back to a system font silently).
+  `./film fonts` must print ✓ before any preview, capture round or render; it also runs inside `./film check` and
+  `./film render`. Rules: `catalyst-film/WORKING-RULES.md` §6b.
 - **Use the official logo animations** in `catalyst-assets/logo-animations/` (dark-BG lockup for end cards). Permanent brand files: never redraw, recolour or retime them. See `catalyst-assets/README.md`.
-- **Authorities:** LottieFiles `motion-design` → `catalyst-motion` (style, relevance, freshness, ledger) → `catalyst-film` (story, scripts, production).
+- **Authorities:** `visual-direction` (how to direct the viewer) · LottieFiles `motion-design` → `catalyst-motion` (style, relevance, freshness, ledger) → `catalyst-film` (story, scripts, production).
 - **Don't change pinned versions** (`bin/toolchain.json`, `bin/requirements.lock`, `package-lock.json`) unless asked. They keep the look and sound consistent across machines.

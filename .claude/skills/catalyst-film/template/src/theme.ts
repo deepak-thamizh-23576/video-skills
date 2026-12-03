@@ -65,5 +65,11 @@ Promise.all(
     });
     document.fonts.add(face);
     return face.load();
-  }),
+  }).concat((() => {
+    /* JetBrains Mono (SIL OFL 1.1, public/fonts/OFL-JetBrainsMono.txt): the ONLY monospace a film may use.
+     * Never fall back to Apple/Microsoft system fonts (SF Mono, Menlo, Monaco, Consolas…): see WORKING-RULES §6b. */
+    const mono = new FontFace("JetBrainsMono", `url(${staticFile("fonts/JetBrainsMono-latin.woff2")})`, { weight: "100 800" });
+    document.fonts.add(mono);
+    return [mono.load()];
+  })()),
 ).then(() => continueRender(fontHandle));
